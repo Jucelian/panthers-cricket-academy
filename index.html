@@ -10,10 +10,10 @@
   <style>
     /* ===== 1. THEME VARIABLES (MATCHED TO PANTHERS & BASSON BRANDING) ===== */
     :root {
-      --primary: #141714;        /* Deep panther black-charcoal */
-      --primary-dark: #0a0c0a;   /* Jet black */
+      --primary: #141714;
+      --primary-dark: #0a0c0a;
       --primary-light: #202520;
-      --accent: #a6e22e;         /* Electric lime green */
+      --accent: #a6e22e;
       --accent-hover: #b8f042;
       --bg: #f5f7f4;
       --surface: #ffffff;
@@ -46,6 +46,10 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
     }
 
     .container {
@@ -379,6 +383,7 @@
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
+      cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -395,7 +400,7 @@
     .player-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: #c7d1c3;
+      border-color: var(--accent);
     }
 
     .jersey-num {
@@ -423,11 +428,21 @@
       object-fit: cover;
     }
 
-    .player-card h3 {
+    .player-name-btn {
+      background: none;
+      border: none;
       font-size: 1.12rem;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 0.35rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(166, 226, 46, 0.8);
+      text-underline-offset: 4px;
+    }
+
+    .player-name-btn:hover {
+      color: #4f7d10;
     }
 
     .player-nickname-row {
@@ -449,14 +464,9 @@
       border-radius: 999px;
     }
 
-    .player-nickname:empty {
-      display: none;
-    }
-
     .player-nickname-none {
       font-size: 0.76rem;
       color: #98a397;
-      font-style: normal;
     }
 
     .player-role {
@@ -467,6 +477,321 @@
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-weight: 600;
+    }
+
+    .player-card-hint {
+      display: block;
+      margin-top: 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===== PLAYER PROFILE POSTER MODAL ===== */
+    .player-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 7, 5, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .player-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .player-poster {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(166, 226, 46, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(41, 182, 246, 0.18) 0%, transparent 42%),
+        linear-gradient(155deg, #090c1a 0%, #10162d 55%, #141714 100%);
+      color: #ffffff;
+      border: 2px solid rgba(166, 226, 46, 0.7);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      padding: 1.75rem;
+    }
+
+    .poster-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 12, 10, 0.75);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .poster-close:hover {
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    /* Shared elements */
+    .poster-crest-box {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .poster-crest-box img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: #000000;
+    }
+
+    .poster-crest-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: #cfd6ce;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .poster-ribbon {
+      display: inline-block;
+      background: #ffffff;
+      color: #c81e52;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 0.28rem 0.95rem;
+      transform: skewX(-14deg);
+      margin-bottom: 0.6rem;
+    }
+
+    .poster-ribbon span {
+      display: inline-block;
+      transform: skewX(14deg);
+    }
+
+    .poster-name {
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .poster-name--italic {
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+
+    .poster-sub {
+      margin-top: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 3px solid #29b6f6;
+      display: inline-block;
+      padding-bottom: 0.15rem;
+    }
+
+    .poster-avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 22px;
+      border: 3px solid var(--accent);
+      background: linear-gradient(160deg, #1b2442 0%, #0a0c0a 100%);
+      color: var(--accent);
+      font-size: 2.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: cover;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .poster-jersey-pill {
+      background: rgba(166, 226, 46, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(166, 226, 46, 0.55);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    /* Batter angled stat strips */
+    .poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-right: 2.5rem;
+    }
+
+    .poster-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .poster-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .stat-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 0.52rem 1rem;
+      transform: skewX(-14deg);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat-strip-label,
+    .stat-strip-value {
+      transform: skewX(14deg);
+    }
+
+    .stat-strip-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #202520;
+    }
+
+    .stat-strip-value {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .poster-portrait {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Bowler horizontal two-tone tiles */
+    .bowler-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-right: 2.25rem;
+    }
+
+    .bowler-name-block {
+      margin-bottom: 1rem;
+    }
+
+    .bowler-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #cfd6ce;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .bowl-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    .bowl-tile {
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .bowl-tile-label {
+      background: #14a6d4;
+      color: #090c1a;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 0.38rem 0.25rem;
+    }
+
+    .bowl-tile-value {
+      background: #f5d63d;
+      color: #0a0c0a;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 0.5rem 0.25rem;
+    }
+
+    /* All-rounder divider */
+    .section-divider {
+      margin: 1.25rem 0 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(166, 226, 46, 0.35);
+    }
+
+    @media (max-width: 560px) {
+      .poster-body {
+        grid-template-columns: 1fr;
+      }
+
+      .poster-portrait {
+        order: -1;
+      }
+
+      .stat-strip {
+        transform: none;
+        border-radius: 8px;
+      }
+
+      .stat-strip-label,
+      .stat-strip-value {
+        transform: none;
+      }
+
+      .bowl-tiles {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     /* ===== 6. SPONSORS SECTION ===== */
@@ -623,8 +948,8 @@
           <span>Established</span>
         </div>
         <div class="stat">
-          <strong>2026/27</strong>
-          <span>Active Season</span>
+          <strong>28</strong>
+          <span>Squad Players</span>
         </div>
         <div class="stat">
           <strong>Live</strong>
@@ -671,53 +996,23 @@
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">The Lineup</span>
-        <h2>First Team Squad</h2>
-        <p>Players representing Panthers Wellington this season</p>
+        <h2>Club Squad</h2>
+        <p>Click any player's name to open their career stats card</p>
       </div>
 
-      <div class="squad-grid">
-        <div class="player-card">
-          <span class="jersey-num">#07</span>
-          <div class="avatar">RJ</div>
-          <h3>Rowan Jansen</h3>
-          <div class="player-nickname-row">
-            <span class="player-nickname">"The Skipper"</span>
-          </div>
-          <span class="player-role">Captain &bull; Top-Order Batter</span>
-        </div>
-
-        <div class="player-card">
-          <span class="jersey-num">#12</span>
-          <div class="avatar">HA</div>
-          <h3>Hein Adonis</h3>
-          <div class="player-nickname-row">
-            <span class="player-nickname-none">No nickname</span>
-          </div>
-          <span class="player-role">Vice-Captain &bull; All-Rounder</span>
-        </div>
-
-        <div class="player-card">
-          <span class="jersey-num">#23</span>
-          <div class="avatar">BJ</div>
-          <h3>Bronwyn Jones</h3>
-          <div class="player-nickname-row">
-            <span class="player-nickname">"Bronnie"</span>
-          </div>
-          <span class="player-role">All-Rounder</span>
-        </div>
-
-        <div class="player-card">
-          <span class="jersey-num">#01</span>
-          <div class="avatar">LM</div>
-          <h3>Luciano Moses</h3>
-          <div class="player-nickname-row">
-            <span class="player-nickname">"Lucii"</span>
-          </div>
-          <span class="player-role">All-Rounder</span>
-        </div>
+      <div class="squad-grid" id="squadGrid">
+        <!-- Player cards are rendered automatically from PLAYERS in the script below -->
       </div>
     </div>
   </section>
+
+  <!-- ===== PLAYER CARD MODAL ===== -->
+  <div id="playerModal" class="player-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+    <div class="player-poster">
+      <button type="button" class="poster-close" id="posterClose" aria-label="Close player card">&times;</button>
+      <div id="posterContent"></div>
+    </div>
+  </div>
 
   <!-- ===== SPONSORS ===== -->
   <section id="sponsors" class="sponsors-section">
@@ -746,7 +1041,7 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <h3>Panthers Cricket Academy &bull; Wellington</h3>
-          <p>Developing players on and off the pitch since 2020.</p>
+          <p>Developing players on and off the pitch since 2020. Manager: Alzane Fortuin.</p>
         </div>
         <a href="mailto:club@example.com" class="btn btn-accent">Contact the Club</a>
       </div>
@@ -756,5 +1051,217 @@
     </div>
   </footer>
 
+  <script>
+    // Edit each player's type ("batter" | "bowler" | "all-rounder"), role, nickname, and stats here.
+    const PLAYERS = [
+      { id: "hein-adonis", number: "01", name: "Hein Adonis", nickname: "", role: "Vice-Captain • All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "bronwyn-jones", number: "02", name: "Bronwyn Jones", nickname: "Bronnie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "frantzo-fransman", number: "03", name: "Frantzo Fransman", nickname: "Fri", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "rowan-jansen", number: "04", name: "Rowan Jansen", nickname: "", role: "Captain • All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "raylan-jansen", number: "05", name: "Raylan Jansen", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "herman-adonis", number: "06", name: "Herman Adonis", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "ethan-cavernelis", number: "07", name: "Ethan Cavernelis", nickname: "Pangas", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "lesley-dampies", number: "08", name: "Lesley Dampies", nickname: "Loutjie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "luciano-moses", number: "09", name: "Luciano Moses", nickname: "Lucii", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "abe-louw", number: "10", name: "Abe Louw", nickname: "Abangs", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "peter-fredericks", number: "11", name: "Peter Fredericks", nickname: "Pietes", role: "Vice-Captain • All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "ethan-benjamin", number: "12", name: "Ethan Benjamin", nickname: "Benzie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "quan-titus", number: "13", name: "Quan Titus", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "jucelian-humm", number: "14", name: "Jucelian Humm", nickname: "Biebie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "blendon-pretorius", number: "15", name: "Blendon Pretorius", nickname: "Bruie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "shane-schultz", number: "16", name: "Shane Schultz", nickname: "Stun", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "marquin-jones", number: "17", name: "Marquin Jones", nickname: "Marrie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "marquin-james", number: "18", name: "Marquin James", nickname: "Ping", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "zieyaad-jacobs", number: "19", name: "Zieyaad Jacobs", nickname: "Hammel", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "jerome-beudling", number: "20", name: "Jerome Beudling", nickname: "Ello", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "angelo-tiras", number: "21", name: "Angelo Tiras", nickname: "Soemfo", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "sohail-andrews", number: "22", name: "Sohail Andrews", nickname: "Doekie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "deoken-dampies", number: "23", name: "Deoken Dampies", nickname: "Piddie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "riedwaan-snyders", number: "24", name: "Riedwaan Snyders", nickname: "Fai", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "faizel-fortuin", number: "25", name: "Faizel Fortuin", nickname: "Olla", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "aulden-naude", number: "26", name: "Aulden Naude", nickname: "Private", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "shaun-fortuin", number: "27", name: "Shaun Fortuin", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "christy-jones", number: "28", name: "Christy Jones", nickname: "Doc", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" }
+    ];
+
+    function getInitials(name) {
+      return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("");
+    }
+
+    const squadGrid = document.getElementById("squadGrid");
+    squadGrid.innerHTML = PLAYERS.map((p) => {
+      const nicknameHtml = p.nickname
+        ? `<span class="player-nickname">"${p.nickname}"</span>`
+        : `<span class="player-nickname-none">No nickname</span>`;
+
+      return `
+        <div class="player-card" data-player="${p.id}">
+          <span class="jersey-num">#${p.number}</span>
+          <div class="avatar">${getInitials(p.name)}</div>
+          <button type="button" class="player-name-btn" data-player="${p.id}">${p.name}</button>
+          <div class="player-nickname-row">${nicknameHtml}</div>
+          <span class="player-role">${p.role}</span>
+          <span class="player-card-hint">Tap for player card</span>
+        </div>
+      `;
+    }).join("");
+
+    const modal = document.getElementById("playerModal");
+    const posterContent = document.getElementById("posterContent");
+    const closeBtn = document.getElementById("posterClose");
+
+    function buildBattingStrips(p) {
+      return `
+        <div class="poster-stats">
+          <div class="stat-strip">
+            <span class="stat-strip-label">Matches</span>
+            <span class="stat-strip-value">${p.matches}</span>
+          </div>
+          <div class="stat-strip">
+            <span class="stat-strip-label">Runs</span>
+            <span class="stat-strip-value">${p.runs}</span>
+          </div>
+          <div class="stat-strip">
+            <span class="stat-strip-label">Highest Score</span>
+            <span class="stat-strip-value">${p.highestScore}</span>
+          </div>
+          <div class="stat-strip">
+            <span class="stat-strip-label">Average</span>
+            <span class="stat-strip-value">${p.average}</span>
+          </div>
+          <div class="stat-strip">
+            <span class="stat-strip-label">50 / 100</span>
+            <span class="stat-strip-value">${p.fifties} / ${p.hundreds}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildBowlingTiles(p) {
+      return `
+        <div class="bowl-tiles">
+          <div class="bowl-tile">
+            <div class="bowl-tile-label">Matches</div>
+            <div class="bowl-tile-value">${p.matches}</div>
+          </div>
+          <div class="bowl-tile">
+            <div class="bowl-tile-label">Wickets</div>
+            <div class="bowl-tile-value">${p.wickets}</div>
+          </div>
+          <div class="bowl-tile">
+            <div class="bowl-tile-label">Best Figures</div>
+            <div class="bowl-tile-value">${p.bestFigures}</div>
+          </div>
+          <div class="bowl-tile">
+            <div class="bowl-tile-label">Economy</div>
+            <div class="bowl-tile-value">${p.economy}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPlayerCard(playerId) {
+      const p = PLAYERS.find((item) => item.id === playerId);
+      if (!p) return;
+
+      const initials = getInitials(p.name);
+      const subText = p.nickname
+        ? `PANTHERS WELLINGTON • "${p.nickname}"`
+        : "PANTHERS WELLINGTON";
+
+      if (p.type === "bowler") {
+        posterContent.innerHTML = `
+          <div class="bowler-hero">
+            <div class="poster-crest-box">
+              <img src="panthers-logo.png" alt="Panthers Crest" />
+              <span class="poster-crest-label">Panthers<br />2026/27</span>
+            </div>
+            <div class="poster-portrait">
+              <div class="poster-avatar">${initials}</div>
+              <span class="poster-jersey-pill">#${p.number} • ${p.role}</span>
+            </div>
+          </div>
+          <div class="bowler-name-block">
+            <div class="bowler-eyebrow">Player Profile</div>
+            <h3 class="poster-name poster-name--italic" id="posterTitle">${p.name}</h3>
+            <div class="poster-sub">${subText}</div>
+          </div>
+          ${buildBowlingTiles(p)}
+        `;
+      } else if (p.type === "all-rounder") {
+        posterContent.innerHTML = `
+          <div class="poster-top">
+            <div>
+              <div class="poster-ribbon"><span>All-Rounder Profile</span></div>
+              <h3 class="poster-name" id="posterTitle">${p.name}</h3>
+              <div class="poster-sub">${subText}</div>
+            </div>
+            <div class="poster-crest-box">
+              <img src="panthers-logo.png" alt="Panthers Crest" />
+            </div>
+          </div>
+          <div class="poster-body">
+            ${buildBattingStrips(p)}
+            <div class="poster-portrait">
+              <div class="poster-avatar">${initials}</div>
+              <span class="poster-jersey-pill">#${p.number} • ${p.role}</span>
+            </div>
+          </div>
+          <div class="section-divider">Bowling Stats</div>
+          ${buildBowlingTiles(p)}
+        `;
+      } else {
+        posterContent.innerHTML = `
+          <div class="poster-top">
+            <div>
+              <div class="poster-ribbon"><span>Player Profile</span></div>
+              <h3 class="poster-name" id="posterTitle">${p.name}</h3>
+              <div class="poster-sub">${subText}</div>
+            </div>
+            <div class="poster-crest-box">
+              <img src="panthers-logo.png" alt="Panthers Crest" />
+            </div>
+          </div>
+          <div class="poster-body">
+            ${buildBattingStrips(p)}
+            <div class="poster-portrait">
+              <div class="poster-avatar">${initials}</div>
+              <span class="poster-jersey-pill">#${p.number} • ${p.role}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePlayerCard() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    squadGrid.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-player]");
+      if (target) {
+        openPlayerCard(target.getAttribute("data-player"));
+      }
+    });
+
+    closeBtn.addEventListener("click", closePlayerCard);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closePlayerCard();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closePlayerCard();
+      }
+    });
+  </script>
 </body>
 </html>
