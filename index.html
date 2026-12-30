@@ -147,6 +147,7 @@
       gap: 1.5rem;
       font-size: 0.92rem;
       font-weight: 600;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -490,6 +491,89 @@
       color: var(--muted);
     }
 
+    /* ===== 5B. MANAGEMENT SECTION ===== */
+    .management-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .staff-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .staff-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--primary-dark) 100%);
+    }
+
+    .staff-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .staff-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 20px;
+      border: 3px solid var(--accent);
+      background: var(--primary-dark);
+      color: var(--accent);
+      font-size: 2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.15rem;
+      object-fit: cover;
+      object-position: top center;
+      box-shadow: 0 10px 24px rgba(10, 12, 10, 0.14);
+    }
+
+    .staff-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .staff-position {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4f7d10;
+      background: #eef6de;
+      border: 1px solid rgba(166, 226, 46, 0.55);
+      padding: 0.26rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .staff-bio {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     /* ===== PLAYER PROFILE POSTER MODAL ===== */
     .player-modal-backdrop {
       position: fixed;
@@ -758,7 +842,7 @@
 
     /* ===== 6. SPONSORS SECTION ===== */
     .sponsors-section {
-      background: var(--surface);
+      background: var(--bg);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -813,7 +897,7 @@
       font-weight: 700;
       font-size: 0.95rem;
       color: var(--muted);
-      background: var(--bg);
+      background: var(--surface);
       transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -883,6 +967,7 @@
       <div class="nav-links">
         <a href="#fixtures">Fixtures</a>
         <a href="#squad">Squad</a>
+        <a href="#management">Management</a>
         <a href="#sponsors">Sponsors</a>
       </div>
     </div>
@@ -897,11 +982,12 @@
       <h1>Built on Discipline. <span>Played with Pride.</span></h1>
       <p>
         Home of Panthers Cricket Academy, Wellington. Follow our live league schedule,
-        match results, squad lineup, and club sponsors all in one place.
+        match results, squad lineup, management team, and club sponsors all in one place.
       </p>
       <div class="hero-buttons">
         <a href="#fixtures" class="btn btn-accent">View Live Fixtures</a>
         <a href="#squad" class="btn btn-outline">Meet the Squad</a>
+        <a href="#management" class="btn btn-outline">Management</a>
       </div>
 
       <div class="stats-bar">
@@ -968,6 +1054,21 @@
     </div>
   </section>
 
+  <!-- ===== MANAGEMENT ===== -->
+  <section id="management" class="management-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Leadership</span>
+        <h2>Management Staff</h2>
+        <p>The people guiding Panthers Cricket Academy on and off the field</p>
+      </div>
+
+      <div class="management-grid" id="managementGrid">
+        <!-- Management cards are rendered automatically from MANAGEMENT_STAFF in the script below -->
+      </div>
+    </div>
+  </section>
+
   <!-- ===== PLAYER CARD MODAL ===== -->
   <div id="playerModal" class="player-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
     <div class="player-poster">
@@ -1003,7 +1104,7 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <h3>Panthers Cricket Academy &bull; Wellington</h3>
-          <p>Developing players on and off the pitch since 2020. Manager: Alzane Fortuin.</p>
+          <p>Developing players on and off the pitch since 2020. Team Manager: John James Roots.</p>
         </div>
         <a href="mailto:club@example.com" class="btn btn-accent">Contact the Club</a>
       </div>
@@ -1017,95 +1118,131 @@
     // Keep photo mappings here so pasting updated PLAYERS from stats-importer.html never wipes photos.
     const PLAYER_PHOTOS = {
       "jp-swarts": "players/jp-swarts.jpeg",
-	  "bronwyn-jones": "players/bronwyn-jones.jpeg",
-	  "luciano-moses": "players/luciano-moses.jpeg",
-	  "hein-adonis": "players/hein-adonis.jpeg",
-	  "ethan-benjamin": "players/ethan-benjamin.jpeg",
-	  "abe-louw": "players/abe-louw.jpeg",
-	  "mario-pheiffer": "players/mario-pheiffer.jpeg",
-	  "zandre-persents": "players/zandre-persents.jpeg",
-	  "herman-apollis": "players/herman-apollis.jpeg",
-	  "ryan-mouton": "players/ryan-mouton.jpeg",
-	  "deoden-dampies": "players/deoden-dampies.jpeg",
-	  "brendon-pretoruis": "players/brendon-pretoruis.jpeg",
-	  "jewin-arends": "players/jewin-arends.jpeg",
-	  "shane-scholtz": "players/shane-scholtz.jpeg",
-	  "angelo-tiras": "players/angelo-tiras.jpeg",
-	  "sohail-andrews": "players/sohail-andrews.jpeg", 
-	  "riedwaan-slyters": "players/riedwaan-slyters.jpeg",
-	  "faizel-fortuin": "players/faizel-fortuin.jpeg",
-	  "auldrin-naude": "players/auldrin-naude.jpeg",
-	  "marco-jacobs": "players/marco-jacobs.jpeg",
-	  "keenan-snyders": "players/keenan-snyders.jpeg",
-	  "curvin-beukes": "players/curvin-beukes.jpeg",
-	  "fedinand-davids": "players/fedinand-davids.jpg",
-	  "quan-titus": "players/quan-titus.jpg",
-	  "christy-jones": "players/christy-jones.jpg",
-	  "raylan-jansen": "players/raylan-jansen.jpg",
-	  "peter-fredericks": "players/peter-fredericks.jpg",
-	  "rowan-jansen": "players/rowan-jansen.jpg",
-	  "praveeno-fransman": "players/praveeno-fransman.jpg",
-	  "ethan-cavenelis": "players/ethan-cavenelis.jpg",
-	  "leo-hendricks": "players/leo-hendricks.jpg",
-	  "lesley-dampies": "players/lesley-dampies.jpg",
-	  "hershall-fortuin": "players/hershall-fortuin.jpg"
-      // Add more players as you upload photos, e.g.:
-      // "rowan-jansen": "players/rowan-jansen.jpg",
+      "bronwyn-jones": "players/bronwyn-jones.jpeg",
+      "luciano-moses": "players/luciano-moses.jpeg",
+      "hein-adonis": "players/hein-adonis.jpeg",
+      "ethan-benjamin": "players/ethan-benjamin.jpeg",
+      "abe-louw": "players/abe-louw.jpeg",
+      "mario-pheiffer": "players/mario-pheiffer.jpeg",
+      "zandre-persents": "players/zandre-persents.jpeg",
+      "herman-apollis": "players/herman-apollis.jpeg",
+      "ryan-mouton": "players/ryan-mouton.jpeg",
+      "deoden-dampies": "players/deoden-dampies.jpeg",
+      "brendon-pretoruis": "players/brendon-pretoruis.jpeg",
+      "jewin-arends": "players/jewin-arends.jpeg",
+      "shane-scholtz": "players/shane-scholtz.jpeg",
+      "angelo-tiras": "players/angelo-tiras.jpeg",
+      "sohail-andrews": "players/sohail-andrews.jpeg",
+      "riedwaan-slyters": "players/riedwaan-slyters.jpeg",
+      "faizel-fortuin": "players/faizel-fortuin.jpeg",
+      "auldrin-naude": "players/auldrin-naude.jpeg",
+      "marco-jacobs": "players/marco-jacobs.jpeg",
+      "keenan-snyders": "players/keenan-snyders.jpeg",
+      "curvin-beukes": "players/curvin-beukes.jpeg",
+      "fedinand-davids": "players/fedinand-davids.jpg",
+      "quan-titus": "players/quan-titus.jpg",
+      "christy-jones": "players/christy-jones.jpg",
+      "raylan-jansen": "players/raylan-jansen.jpg",
+      "peter-fredericks": "players/peter-fredericks.jpg",
+      "rowan-jansen": "players/rowan-jansen.jpg",
+      "praveeno-fransman": "players/praveeno-fransman.jpg",
+      "ethan-cavenelis": "players/ethan-cavenelis.jpg",
+      "leo-hendricks": "players/leo-hendricks.jpg",
+      "lesley-dampies": "players/lesley-dampies.jpg",
+      "hershall-fortuin": "players/hershall-fortuin.jpg"
     };
 
+    const MANAGEMENT_STAFF = [
+	
+	  {
+         id: "alzane-fortuin",
+         name: "Alzane Fortuin",
+         position: "CEO/ Head coach/ Batting Analyzer",
+         photo: "management/alzane-fortuin.jpg",
+         bio: "Overall academy leadership and partnerships."
+      },
+	   
+      {
+        id: "john-james-roots",
+        name: "John James Roots",
+        position: "Team Manager",
+        photo: "management/john-james-roots.jpeg",
+        bio: "Matchday operations, squad coordination."
+      },,
+	   
+      {
+        id: "roseline-bakers",
+        name: "Roseline Bakers",
+        position: "Team Manager",
+        photo: "management/roseline-bakers.jpeg",
+        bio: "Club administration."
+      },
+	  
+	  {
+         id: "shaun-fortuin",
+         name: "Shaun Fortuin",
+         position: "Assistant Couch/ Bowling Analyzer",
+         photo: "management/shaun-fortuin.jpg",
+         bio: "Plan field placements, match-up adjustments, and death-overs execution."
+       },
+	   
+       
+       
+    ];
+
     const PLAYERS = [
-  { id: "hein-adonis", number: "01", name: "Hein Adonis", nickname: "", role: "Vice-Captain • Batter", type: "batter", matches: 6, runs: 35, highestScore: "22", average: "5.83", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/1", economy: "6.00" },
-  { id: "bronwyn-jones", number: "02", name: "Bronwyn Jones", nickname: "Bronnie", role: "Batter", type: "batter", matches: 8, runs: 120, highestScore: "25*", average: "17.14", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/31", economy: "9.25" },
-  { id: "frantzo-fransman", number: "03", name: "Frantzo Fransman", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "rowan-jansen", number: "04", name: "Rowan Jansen", nickname: "", role: "Captain • All-Rounder", type: "all-rounder", matches: 8, runs: 185, highestScore: "67*", average: "26.43", fifties: 1, hundreds: 0, wickets: 6, bestFigures: "2/18", economy: "7.96" },
-  { id: "raylan-jansen", number: "05", name: "Raylan Jansen", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 3, runs: 13, highestScore: "8", average: "4.33", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/33", economy: "7.88" },
-  { id: "herman-apollis", number: "06", name: "Herman Apollis", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "ethan-cavernelis", number: "07", name: "Ethan Cavernelis", nickname: "Pangas", role: "Batter", type: "batter", matches: 1, runs: 8, highestScore: "8*", average: "8.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "lesley-dampies", number: "08", name: "Lesley Dampies", nickname: "Loutjie", role: "Batter", type: "batter", matches: 2, runs: 4, highestScore: "4", average: "2.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "luciano-moses", number: "09", name: "Luciano Moses", nickname: "Lucii", role: "All-Rounder", type: "all-rounder", matches: 6, runs: 196, highestScore: "75", average: "32.67", fifties: 1, hundreds: 0, wickets: 5, bestFigures: "3/23", economy: "7.13" },
-  { id: "abe-louw", number: "10", name: "Abe Louw", nickname: "Abangs", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "peter-fredericks", number: "11", name: "Peter Fredericks", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 7, runs: 10, highestScore: "7", average: "2.50", fifties: 0, hundreds: 0, wickets: 6, bestFigures: "3/27", economy: "7.27" },
-  { id: "ethan-benjamin", number: "12", name: "Ethan Benjamin", nickname: "Benzie", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "quan-titus", number: "13", name: "Quan Titus", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "jucelian-humm", number: "14", name: "Jucelian Human", nickname: "Boere", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "brendon-pretoruis", number: "15", name: "Brendon Pretoruis", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 2, highestScore: "2*", average: "2.00", fifties: 0, hundreds: 0, wickets: 2, bestFigures: "2/15", economy: "3.75" },
-  { id: "shane-scholtz", number: "16", name: "Shane Scholtz", nickname: "Skolla", role: "All-Rounder", type: "all-rounder", matches: 5, runs: 29, highestScore: "11", average: "7.25", fifties: 0, hundreds: 0, wickets: 4, bestFigures: "2/20", economy: "8.29" },
-  { id: "marquin-isaics", number: "17", name: "Marquin Isaics", nickname: "Markie", role: "Bowler", type: "bowler", matches: 4, runs: 32, highestScore: "19", average: "8.00", fifties: 0, hundreds: 0, wickets: 3, bestFigures: "2/20", economy: "7.50" },
-  { id: "zieyaad-jacobs", number: "19", name: "Zieyaad Jacobs", nickname: "Pang", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "jerome-beudling", number: "20", name: "Jerome Beudling", nickname: "Hammer", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "angelo-tiras", number: "21", name: "Angelo Tiras", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 4, runs: 10, highestScore: "8*", average: "5.00", fifties: 0, hundreds: 0, wickets: 3, bestFigures: "2/18", economy: "4.78" },
-  { id: "sohail-andrews", number: "22", name: "Sohail Andrews", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "deoken-dampies", number: "23", name: "Deoken Dampies", nickname: "Piddie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "riedwaan-snyders", number: "24", name: "Riedwaan Snyders", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "faizel-fortuin", number: "25", name: "Faizel Fortuin", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "auldrin-naude", number: "26", name: "Auldrin Naude", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "shaun-fortuin", number: "27", name: "Shaun Fortuin", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/19", economy: "6.33" },
-  { id: "christy-jones", number: "28", name: "Christy Jones", nickname: "Doc", role: "Batter", type: "batter", matches: 7, runs: 45, highestScore: "14*", average: "9.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "ajay-scheepers", number: "29", name: "Ajay Scheepers", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "hershall-fortuin", number: "30", name: "Hershall Fortuin", nickname: "Gibbs", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 2, highestScore: "2", average: "2.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "ferdinands-davids", number: "31", name: "Ferdinands Davids", nickname: "Ferdi", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "leo-hendricks", number: "32", name: "Leo Hendricks", nickname: "", role: "Batter", type: "batter", matches: 7, runs: 83, highestScore: "39", average: "11.86", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/15", economy: "15.00" },
-  { id: "jp-swarts", number: "33", name: "JP Swarts", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 11, highestScore: "11", average: "11.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/8", economy: "4.00" },
-  { id: "zandre-persents", number: "34", name: "Zandre Persents", nickname: "", role: "Bowler", type: "bowler", matches: 7, runs: 32, highestScore: "23", average: "8.00", fifties: 0, hundreds: 0, wickets: 8, bestFigures: "3/27", economy: "8.27" },
-  { id: "john-james-roots", number: "35", name: "John James Roots", nickname: "Jamsie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "clinton-lubick", number: "36", name: "Clinton Lubick", nickname: "Charlie", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/30", economy: "7.50" },
-  { id: "marco-jacobs", number: "37", name: "Marco Jacobs", nickname: "Zane", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "alzane-fortuin", number: "38", name: "Alzane Fortuin", nickname: "", role: "Manager • All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "mogammat-azharudien", number: "39", name: "Mogammat Azharudien", nickname: "Assie", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/13", economy: "13.00" },
-  { id: "keenan-snyders", number: "40", name: "Keenan Snyders", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 5, runs: 34, highestScore: "17", average: "6.80", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/17", economy: "7.75" },
-  { id: "curvin-beukes", number: "41", name: "Curvin Beukes", nickname: "Naffie", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "johnwin-lewis", number: "42", name: "Johnwin Lewis", nickname: "Jonnas", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 4, highestScore: "4", average: "4.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "bradley-peters", number: "43", name: "Bradley Peters", nickname: "Blad", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "eaton", number: "44", name: "Eaton", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "jaywin", number: "45", name: "Jaywin", nickname: "The Rock", role: "All-Rounder", type: "all-rounder", matches: 3, runs: 16, highestScore: "6", average: "8.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "a-jay-summer", number: "46", name: "A-Jay Summer", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "marco-jacobs-47", number: "47", name: "Marco Jacobs", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "fedinand-davids", number: "48", name: "Fedinand Davids", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "deoden-dampies", number: "49", name: "Deoden Dampies", nickname: "", role: "Bowler", type: "bowler", matches: 3, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 8, bestFigures: "4/9", economy: "6.09" },
-  { id: "ryan-mouton", number: "50", name: "Ryan Mouton", nickname: "Bossie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "mario-pheiffer", number: "51", name: "Mario Pheiffer", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
-  { id: "praveeno-fransman", number: "52", name: "Praveeno Fransman", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" }
-];
+      { id: "hein-adonis", number: "01", name: "Hein Adonis", nickname: "", role: "Vice-Captain • Batter", type: "batter", matches: 6, runs: 35, highestScore: "22", average: "5.83", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/1", economy: "6.00" },
+      { id: "bronwyn-jones", number: "02", name: "Bronwyn Jones", nickname: "Bronnie", role: "Batter", type: "batter", matches: 8, runs: 120, highestScore: "25*", average: "17.14", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/31", economy: "9.25" },
+      { id: "frantzo-fransman", number: "03", name: "Frantzo Fransman", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "rowan-jansen", number: "04", name: "Rowan Jansen", nickname: "", role: "Captain • All-Rounder", type: "all-rounder", matches: 8, runs: 185, highestScore: "67*", average: "26.43", fifties: 1, hundreds: 0, wickets: 6, bestFigures: "2/18", economy: "7.96" },
+      { id: "raylan-jansen", number: "05", name: "Raylan Jansen", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 3, runs: 13, highestScore: "8", average: "4.33", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/33", economy: "7.88" },
+      { id: "herman-apollis", number: "06", name: "Herman Apollis", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "ethan-cavernelis", number: "07", name: "Ethan Cavernelis", nickname: "Pangas", role: "Batter", type: "batter", matches: 1, runs: 8, highestScore: "8*", average: "8.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "lesley-dampies", number: "08", name: "Lesley Dampies", nickname: "Loutjie", role: "Batter", type: "batter", matches: 2, runs: 4, highestScore: "4", average: "2.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "luciano-moses", number: "09", name: "Luciano Moses", nickname: "Lucii", role: "All-Rounder", type: "all-rounder", matches: 6, runs: 196, highestScore: "75", average: "32.67", fifties: 1, hundreds: 0, wickets: 5, bestFigures: "3/23", economy: "7.13" },
+      { id: "abe-louw", number: "10", name: "Abe Louw", nickname: "Abangs", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "peter-fredericks", number: "11", name: "Peter Fredericks", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 7, runs: 10, highestScore: "7", average: "2.50", fifties: 0, hundreds: 0, wickets: 6, bestFigures: "3/27", economy: "7.27" },
+      { id: "ethan-benjamin", number: "12", name: "Ethan Benjamin", nickname: "Benzie", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "quan-titus", number: "13", name: "Quan Titus", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "jucelian-humm", number: "14", name: "Jucelian Human", nickname: "Boere", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "brendon-pretoruis", number: "15", name: "Brendon Pretoruis", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 2, highestScore: "2*", average: "2.00", fifties: 0, hundreds: 0, wickets: 2, bestFigures: "2/15", economy: "3.75" },
+      { id: "shane-scholtz", number: "16", name: "Shane Scholtz", nickname: "Skolla", role: "All-Rounder", type: "all-rounder", matches: 5, runs: 29, highestScore: "11", average: "7.25", fifties: 0, hundreds: 0, wickets: 4, bestFigures: "2/20", economy: "8.29" },
+      { id: "marquin-isaics", number: "17", name: "Marquin Isaics", nickname: "Markie", role: "Bowler", type: "bowler", matches: 4, runs: 32, highestScore: "19", average: "8.00", fifties: 0, hundreds: 0, wickets: 3, bestFigures: "2/20", economy: "7.50" },
+      { id: "zieyaad-jacobs", number: "19", name: "Zieyaad Jacobs", nickname: "Pang", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "jerome-beudling", number: "20", name: "Jerome Beudling", nickname: "Hammer", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "angelo-tiras", number: "21", name: "Angelo Tiras", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 4, runs: 10, highestScore: "8*", average: "5.00", fifties: 0, hundreds: 0, wickets: 3, bestFigures: "2/18", economy: "4.78" },
+      { id: "sohail-andrews", number: "22", name: "Sohail Andrews", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "deoken-dampies", number: "23", name: "Deoken Dampies", nickname: "Piddie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "riedwaan-snyders", number: "24", name: "Riedwaan Snyders", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "faizel-fortuin", number: "25", name: "Faizel Fortuin", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "auldrin-naude", number: "26", name: "Auldrin Naude", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "shaun-fortuin", number: "27", name: "Shaun Fortuin", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/19", economy: "6.33" },
+      { id: "christy-jones", number: "28", name: "Christy Jones", nickname: "Doc", role: "Batter", type: "batter", matches: 7, runs: 45, highestScore: "14*", average: "9.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "ajay-scheepers", number: "29", name: "Ajay Scheepers", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "hershall-fortuin", number: "30", name: "Hershall Fortuin", nickname: "Gibbs", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 2, highestScore: "2", average: "2.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "ferdinands-davids", number: "31", name: "Ferdinands Davids", nickname: "Ferdi", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "leo-hendricks", number: "32", name: "Leo Hendricks", nickname: "", role: "Batter", type: "batter", matches: 7, runs: 83, highestScore: "39", average: "11.86", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/15", economy: "15.00" },
+      { id: "jp-swarts", number: "33", name: "JP Swarts", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 11, highestScore: "11", average: "11.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/8", economy: "4.00" },
+      { id: "zandre-persents", number: "34", name: "Zandre Persents", nickname: "", role: "Bowler", type: "bowler", matches: 7, runs: 32, highestScore: "23", average: "8.00", fifties: 0, hundreds: 0, wickets: 8, bestFigures: "3/27", economy: "8.27" },
+      { id: "john-james-roots", number: "35", name: "John James Roots", nickname: "Jamsie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "clinton-lubick", number: "36", name: "Clinton Lubick", nickname: "Charlie", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/30", economy: "7.50" },
+      { id: "marco-jacobs", number: "37", name: "Marco Jacobs", nickname: "Zane", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "alzane-fortuin", number: "38", name: "Alzane Fortuin", nickname: "", role: "Manager • All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "mogammat-azharudien", number: "39", name: "Mogammat Azharudien", nickname: "Assie", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/13", economy: "13.00" },
+      { id: "keenan-snyders", number: "40", name: "Keenan Snyders", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 5, runs: 34, highestScore: "17", average: "6.80", fifties: 0, hundreds: 0, wickets: 1, bestFigures: "1/17", economy: "7.75" },
+      { id: "curvin-beukes", number: "41", name: "Curvin Beukes", nickname: "Naffie", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "johnwin-lewis", number: "42", name: "Johnwin Lewis", nickname: "Jonnas", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 4, highestScore: "4", average: "4.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "bradley-peters", number: "43", name: "Bradley Peters", nickname: "Blad", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "eaton", number: "44", name: "Eaton", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "jaywin", number: "45", name: "Jaywin", nickname: "The Rock", role: "All-Rounder", type: "all-rounder", matches: 3, runs: 16, highestScore: "6", average: "8.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "a-jay-summer", number: "46", name: "A-Jay Summer", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 1, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "marco-jacobs-47", number: "47", name: "Marco Jacobs", nickname: "", role: "Bowler", type: "bowler", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "fedinand-davids", number: "48", name: "Fedinand Davids", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "deoden-dampies", number: "49", name: "Deoden Dampies", nickname: "", role: "Bowler", type: "bowler", matches: 3, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 8, bestFigures: "4/9", economy: "6.09" },
+      { id: "ryan-mouton", number: "50", name: "Ryan Mouton", nickname: "Bossie", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "mario-pheiffer", number: "51", name: "Mario Pheiffer", nickname: "", role: "All-Rounder", type: "all-rounder", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" },
+      { id: "praveeno-fransman", number: "52", name: "Praveeno Fransman", nickname: "", role: "Batter", type: "batter", matches: 0, runs: 0, highestScore: "0", average: "0.00", fifties: 0, hundreds: 0, wickets: 0, bestFigures: "0/0", economy: "0.00" }
+    ];
 
     function getInitials(name) {
       return name
@@ -1162,6 +1299,32 @@
           <span class="player-role">${p.role}</span>
           <span class="player-card-hint">Tap for player card</span>
         </div>
+      `;
+    }).join("");
+
+    const managementGrid = document.getElementById("managementGrid");
+    managementGrid.innerHTML = MANAGEMENT_STAFF.map((staff) => {
+      const initials = getInitials(staff.name);
+      const photoUrl = (staff.photo || "").trim();
+      const photoHtml = photoUrl
+        ? `
+          <img
+            src="${escapeAttr(photoUrl)}"
+            alt="${escapeAttr(`${staff.name} - ${staff.position}`)}"
+            class="staff-photo"
+            loading="lazy"
+            onerror="this.outerHTML='<div class=\\'staff-photo\\'>${initials}</div>';"
+          />
+        `
+        : `<div class="staff-photo">${initials}</div>`;
+
+      return `
+        <article class="staff-card">
+          ${photoHtml}
+          <h3 class="staff-name">${staff.name}</h3>
+          <span class="staff-position">${staff.position}</span>
+          ${staff.bio ? `<p class="staff-bio">${staff.bio}</p>` : ""}
+        </article>
       `;
     }).join("");
 
